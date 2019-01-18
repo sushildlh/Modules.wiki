@@ -5,7 +5,7 @@
 on Click ....   
 
        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-       if (takePictureIntent.resolveActivity(activity.getPackageManager()) != null) {
+       if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
            _startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
         }
 
@@ -13,9 +13,9 @@ on ActivityResult ....
 
         if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
             // Bundle extras = data.getExtras();
-            Bitmap bitmap =  ImageUtils.getBitmapFromIntent(activity, data);
+            Bitmap bitmap =  ImageUtils.getBitmapFromIntent(this, data);
             mImage.setImageBitmap(bitmap);// mImage is a ImageView which is bind previously.
-            String imgPath = ImageUtils.createFile(activity, bitmap);
+            String imgPath = ImageUtils.createFile(this, bitmap);
             File imageFile = new File(imgPath);            
         }
 
