@@ -2,14 +2,14 @@
 
 `private int REQUEST_IMAGE_CAPTURE = 100;`
 
-on Click ....   
+### on Click ....   
 
        Intent takePictureIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
            _startActivityForResult(takePictureIntent, REQUEST_IMAGE_CAPTURE);
         }
 
-on ActivityResult ....
+### on ActivityResult ....
 
         if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
             // Bundle extras = data.getExtras();
@@ -19,7 +19,7 @@ on ActivityResult ....
             File imageFile = new File(imgPath);            
         }
 
-and other Method....
+### and other Method....
 
      public class ImageUtils {
     
