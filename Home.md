@@ -14,9 +14,9 @@ on ActivityResult ....
         if (requestCode == REQUEST_IMAGE_CAPTURE && resultCode == RESULT_OK) {
             // Bundle extras = data.getExtras();
             Bitmap bitmap =  ImageUtils.getBitmapFromIntent(activity, data);
-            image.setImageBitmap(bitmap);
+            mImage.setImageBitmap(bitmap);// mImage is a ImageView which is bind previously.
             String imgPath = ImageUtils.createFile(activity, bitmap);
-            imageFile = new File(imgPath);            
+            File imageFile = new File(imgPath);            
         }
 
 and other Method....
