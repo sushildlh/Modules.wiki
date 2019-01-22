@@ -1,9 +1,9 @@
 use same method with every interface method Client ...
 
-    public class RetrofitApiClient {
-    public static final String Base_URL = " http://xxxxxx.com";
+    public class ApiClient {
+    public static final String Base_URL = " http://togglebits.in/pet-health/";
     
-    public static Retrofit getClient() {
+    public static RetrofitApi getClient() {
         HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
         interceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
         OkHttpClient client = new OkHttpClient.Builder().addInterceptor(interceptor).build();
@@ -14,10 +14,35 @@ use same method with every interface method Client ...
                 .addConverterFactory(GsonConverterFactory.create())
                 .build();
         
-        return retrofit;
+        return retrofit.create(RetrofitApi.class);
     }
     
+    public static <T> void callRetrofit(Call<T> call, final int i) {
+        
+        call.enqueue(new Callback<T>() {
+            @Override
+            public void onResponse(Call<T> call, Response<T> response) {
+                if(i==1){
+                    User user = (User) response.body(); // use the user object for the other fields
+                }else if (i==2){
+                    Patient user = (Patient) response.body();
+                }
+                
+                
+            }
+            
+            @Override
+            public void onFailure(Call<T> call, Throwable t) {
+                
+            }
+        });
+        
     }
+
+use like this in your Activity or Fragment.
+
+     Call<User> call = ApiClient.getClient().login("sam","123456");
+     ApiClient.callRetrofit(call,1);
 
 Gradle dependencies are 
 
