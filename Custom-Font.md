@@ -154,3 +154,5 @@ and finally use in your xml like this .....
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Sam" />
+
+Note:- Same for Button, Radio Button, and other Views.
