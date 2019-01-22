@@ -38,8 +38,8 @@ All process of getting user Data.
         } catch (ApiException e) {
             // The ApiException status code indicates the detailed failure reason.
             // Please refer to the GoogleSignInStatusCodes class reference for more information.
-            Log.w("sam", "signInResult:failed code=" + e.getStatusCode());
+            Log.d("sam", "signInResult:failed code=" + e.getStatusCode());
         }
        }
 
-Note: Please Config your manifest and gradle before using this code.
+### Note: Please Config your manifest and gradle before using this code.
