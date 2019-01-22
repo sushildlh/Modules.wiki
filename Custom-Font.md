@@ -32,7 +32,7 @@ Set your font on menu in `onCreateOptionsMenu` and also change its font.
         mi.setTitle(mNewTitle);
     }
 
-Set your font on Toolbar text.
+Set your font on Toolbar text. Get your font from font folder which is inside your res.
 
 add `<item name="android:textViewStyle">@style/Sam</item>` in your activity style xml like below and add font in font folder in res...
 
@@ -82,7 +82,7 @@ Create Your Own TextView like below
     }
     }
 
-Create Typefaces class for all possible Font...
+Create Typefaces class for all possible Font. All font files are inside your assets folder which is in your main folder.
 
 
     public class Typefaces {
