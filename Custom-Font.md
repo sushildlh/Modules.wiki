@@ -37,12 +37,12 @@ Set your font on Toolbar text.
 add `<item name="android:textViewStyle">@style/Sam</item>` in your activity style xml like below...
 
 
-   <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+      <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:textViewStyle">@style/Sam</item>
-    </style>
+       </style>
 
   
 
