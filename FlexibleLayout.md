@@ -1,4 +1,4 @@
-ViewGroup with combine properties of Linear Layout orientation vertical as well as vertical.
+ViewGroup with combine properties of Linear Layout orientation vertical as well as horizontal.
 
     public class CustomLayout extends ViewGroup {
     int deviceWidth;
