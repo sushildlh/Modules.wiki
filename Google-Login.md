@@ -18,7 +18,7 @@ You will get your result `onActivityResult` method
     @Override
        public void onActivityResult(int requestCode, int resultCode, Intent data) {
         
-        if (requestCode == RC_SIGN_IN) {
+        if (requestCode == 101) {
             // The Task returned from this call is always completed, no need to attach
             // a listener.
             Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
