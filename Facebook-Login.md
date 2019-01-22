@@ -84,8 +84,8 @@
 
 ### And use your callbackManager.onActivityResult() method of your activity or fragment onActivityResult method.
 
- @Override
-    public void onActivityResult(int requestCode, int resultCode, Intent data) {
-       callbackManager.onActivityResult(requestCode, resultCode, data);
-       super.onActivityResult(requestCode, resultCode, data);
-    }
+    @Override
+       public void onActivityResult(int requestCode, int resultCode, Intent data) {
+         callbackManager.onActivityResult(requestCode, resultCode, data);
+         super.onActivityResult(requestCode, resultCode, data);
+      }
