@@ -39,6 +39,17 @@ use same method with every interface method Client ...
         
     }
 
+Create your interface and it's all methods.
+
+        public interface RetrofitApi{
+    
+        @FormUrlEncoded
+        @POST("login")
+        Call<Result> login(@Field("mobile") String mobile, @Field("password") String password);
+    
+    
+        }
+
 use like this in your Activity or Fragment.
 
      Call<User> call = ApiClient.getClient().login("sam","123456");
