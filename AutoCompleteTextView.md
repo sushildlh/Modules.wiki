@@ -1,4 +1,5 @@
-           
+AutoCompleteTextView is like combination of Spinner and EditText.           
+
 Add This in your Layout....
 
            <AutoCompleteTextView
