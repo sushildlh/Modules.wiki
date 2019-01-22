@@ -1,11 +1,11 @@
         
-### Initialization of CallBackManager And Button.
+Initialization of CallBackManager And Button.
 
         CallbackManager  callbackManager = CallbackManager.Factory.create();
         Button loginButton = (Button) view.findViewById(R.id.facebook);
         loginButton.setOnClickListener(this);
 
-### And use this facebookIntegration() method in your onClick method.
+And use this facebookIntegration() method in your onClick method.
 
       private void facebookIntegration() {
         
@@ -82,10 +82,12 @@
         return facebookBundle;
      }
 
-### And use your callbackManager.onActivityResult() method of your activity or fragment onActivityResult method.
+And use your callbackManager.onActivityResult() method of your activity or fragment onActivityResult method.
 
     @Override
        public void onActivityResult(int requestCode, int resultCode, Intent data) {
          callbackManager.onActivityResult(requestCode, resultCode, data);
          super.onActivityResult(requestCode, resultCode, data);
       }
+
+### Note:  Please Config your manifest and gradle before using this code.
