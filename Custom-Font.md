@@ -50,3 +50,107 @@ add `<item name="android:textViewStyle">@style/Sam</item>` in your activity styl
         <item name="android:fontFamily">@font/your_font_name</item>
      </style>
 
+Set font in your Layout 
+
+Create Your Own TextView like below
+
+    public class MyTextView extends AppCompatTextView {
+    public MyTextView (Context context) {
+        super(context);
+        init(null);
+    }
+
+    public MyTextView (Context context, AttributeSet attrs) {
+        super(context, attrs);
+        init(attrs);
+    }
+
+    public MyTextView (Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+        init(attrs);
+    }
+    private void init(AttributeSet attr){
+        if(attr!=null){
+            TypedArray typedArray=getContext().obtainStyledAttributes(attr, R.styleable.MyTextView);
+            String fontName=typedArray.getString(R.styleable.MyTextView_fontName);
+            if(fontName!=null){
+                setTypeface(Typefaces.getTypeFace(getContext(),fontName));
+            }
+            typedArray.recycle();
+        }
+
+    }
+    }
+
+Create Typefaces class for all possible Font...
+
+
+    public class Typefaces {
+
+    private static final Hashtable<String, Typeface> cache = new Hashtable<>();
+
+    public static Typeface getTypeFace(Context context, String assetPath){
+
+        synchronized (cache){
+            if (!cache.containsKey(assetPath)){
+                try {
+                    Typeface typeface = Typeface.createFromAsset(context.getAssets(), assetPath);
+                    cache.put(assetPath, typeface);
+                }catch (Exception e){
+                    Log.e("TypeFaces", "Typeface not loaded.");
+                    return null;
+                }
+            }
+        }
+
+        return cache.get(assetPath);
+
+    }
+
+    }
+
+Create attrs.xml file inside the values folder. Values folder is inside the res.
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <resources>
+    <attr name="fontName" format="string" />
+    <declare-styleable name="MyTextView">
+        <attr name="fontName" />
+    </declare-styleable>
+    <declare-styleable name="MyEditText">
+        <attr name="fontName" />
+    </declare-styleable>
+    <declare-styleable name="MyRadioButton">
+        <attr name="fontName"/>
+    </declare-styleable>
+    <declare-styleable name="MyCompleteTextView">
+        <attr name="fontName"/>
+    </declare-styleable>
+    <declare-styleable name="MyButton">
+        <attr name="fontName"/>
+    </declare-styleable>
+    <declare-styleable name="MyCheckBox">
+        <attr name="fontName"/>
+    </declare-styleable>
+    </resources>
+
+create all these values in your string.xml file....
+
+    <string name="appfontbold">font_name_bold.ttf</string>
+    <string name="appfontbolditalic">font_name_bolditalic.ttf</string>
+    <string name="appfontitalic">font_name_italic.ttf</string>
+    <string name="appfontlight">font_name_light.ttf</string>
+    <string name="appfontlightitalic">font_name_lightitalic.ttf</string>
+    <string name="appfontregular">font_name_regular.ttf</string>
+    <string name="appfontsemibold">font_name_semibold.ttf</string>
+    <string name="appfontsemibolditalic">font_name_semibolditalic.ttf</string>
+    <string name="appfontthin">font_name_thin.ttf</string>
+    <string name="appfontthinitalic">font_name_thinitalic.ttf</string>
+
+and finally use in your xml like this .....
+
+       <sam.com.View.MyTextView
+        app:fontName="@string/appfontregular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sam" />
