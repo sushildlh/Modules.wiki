@@ -84,3 +84,5 @@ and use this method to generate Firebase device token
         
                 }
             });
+
+Note: Please Config your manifest, gradle and your Firebase account before using this code.
