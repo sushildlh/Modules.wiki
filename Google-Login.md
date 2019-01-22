@@ -42,3 +42,4 @@ All process of getting user Data.
         }
        }
 
+Note: Please Config your manifest and gradle before using this code.
