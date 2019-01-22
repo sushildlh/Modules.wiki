@@ -2,7 +2,7 @@
 Initialization of CallBackManager And Button.
 
         CallbackManager  callbackManager = CallbackManager.Factory.create();
-        Button loginButton = (Button) view.findViewById(R.id.facebook);
+        Button loginButton = (Button) findViewById(R.id.facebook);
         loginButton.setOnClickListener(this);
 
 And use this facebookIntegration() method in your onClick method.
