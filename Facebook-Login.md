@@ -90,4 +90,4 @@ And use your callbackManager.onActivityResult() method of your activity or fragm
          super.onActivityResult(requestCode, resultCode, data);
       }
 
-### Note:  Please Config your manifest and gradle before using this code.
+ Note:  Please Config your manifest and gradle before using this code.
