@@ -1,4 +1,4 @@
-Set your menu in `onCreateOptionsMenu` and also change its font.
+Set your font on menu in `onCreateOptionsMenu` and also change its font.
 
     @Override
       public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
@@ -31,4 +31,22 @@ Set your menu in `onCreateOptionsMenu` and also change its font.
         mNewTitle.setSpan(new CustomTypefaceSpan("", font), 0, mNewTitle.length(), Spannable.SPAN_INCLUSIVE_INCLUSIVE);
         mi.setTitle(mNewTitle);
     }
+
+Set your font on Toolbar text.
+
+add `<item name="android:textViewStyle">@style/Sam</item>` in your activity style xml like below...
+
+
+   <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:textViewStyle">@style/Sam</item>
+    </style>
+
+  
+
+    <style name="Sam" parent="android:Widget.TextView">
+        <item name="android:fontFamily">@font/josefin_sans_regular</item>
+    </style>
 
