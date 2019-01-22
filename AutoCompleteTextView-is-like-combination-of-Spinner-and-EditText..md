@@ -15,7 +15,7 @@ Add This in your Layout....
 and use this code in your activity or fragment.
 
         String[] names = {"Sam", "Sushil", "Mahesh", "Lack"};
-        final AutoCompleteTextView mType = view.findViewById(R.id.type);
+        final AutoCompleteTextView mType = view.findViewById(R.id.auto_type);
         ArrayAdapter<String> arrayAdapter = new ArrayAdapter<String>(activity, android.R.layout.simple_dropdown_item_1line, names);
         mType.setThreshold(1);
         mType.setAdapter(arrayAdapter);
