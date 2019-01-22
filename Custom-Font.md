@@ -34,7 +34,7 @@ Set your font on menu in `onCreateOptionsMenu` and also change its font.
 
 Set your font on Toolbar text.
 
-add `<item name="android:textViewStyle">@style/Sam</item>` in your activity style xml like below...
+add `<item name="android:textViewStyle">@style/Sam</item>` in your activity style xml like below and add font in font folder in res...
 
 
       <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
@@ -47,6 +47,6 @@ add `<item name="android:textViewStyle">@style/Sam</item>` in your activity styl
   
 
      <style name="Sam" parent="android:Widget.TextView">
-        <item name="android:fontFamily">@font/josefin_sans_regular</item>
+        <item name="android:fontFamily">@font/your_font_name</item>
      </style>
 
