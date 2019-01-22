@@ -46,7 +46,7 @@ add `<item name="android:textViewStyle">@style/Sam</item>` in your activity styl
 
   
 
-    <style name="Sam" parent="android:Widget.TextView">
+     <style name="Sam" parent="android:Widget.TextView">
         <item name="android:fontFamily">@font/josefin_sans_regular</item>
-    </style>
+     </style>
 
