@@ -69,10 +69,9 @@
                             
                         }
                         
-                        userData = new UserData(name, "", email, "", id, "1");
-                        socailApi(); // Log.d("sam", loginResult.getAccessToken().getUserId() + " " + new Gson().toJson(loginResult.getAccessToken()));
+                        Log.d("sam", name + " " + email + " "+ id);
                         
-                        //Log.d("sam", "Object = " + object.toString());
+                        Log.d("sam", "Object = " + object.toString());
                         
                     }
                 });
