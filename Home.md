@@ -1,7 +1,7 @@
 Welcome to the Modules wiki!
 
 * [AutoCompleteTextView](https://github.com/sushildlh/Modules/wiki/AutoCompleteTextView)
-* [Camera Capturing](https://github.com/sushildlh/Modules/wiki/Camera-Capturing)
+* [Camera Capturing](https://github.com/sushildlh/Modules/wiki/Camera-Capturing.)
 * [Custom Font](https://github.com/sushildlh/Modules/wiki/Custom-Font)
 * [Facebook Login](https://github.com/sushildlh/Modules/wiki/Facebook-Login)
 * [Firebase Cloud Messaging](https://github.com/sushildlh/Modules/wiki/Firebase-Cloud-Messaging)
