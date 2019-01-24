@@ -13,3 +13,4 @@ Welcome to the Modules wiki!
 * [Permission](https://github.com/sushildlh/Modules/wiki/Permission)
 * [NestedScrollView With RecycleView Problem](https://github.com/sushildlh/Modules/wiki/NestedScrollView-With-RecycleView-Problem)
 * [Underline TextView](https://github.com/sushildlh/Modules/wiki/Underline-TextView)
+* [Upload File Using Retrofit](https://github.com/sushildlh/Modules/wiki/Upload-File-Using-Retrofit)
