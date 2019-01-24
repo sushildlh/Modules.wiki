@@ -1,0 +1,99 @@
+### For Camera Caputure.
+
+value of `Constants.MY_PERMISSIONS_REQUEST_CAMERA = 100;`
+
+on Click for camera....
+
+      requestCameraPermissions();
+
+and other works..
+
+        private void requestCameraPermissions() {
+        if (!PermissionUtils.hasCameraPermission(activity) || !PermissionUtils.hasStoragePermission(activity)) {
+            if (ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.CAMERA) || ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                
+                requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, Constants.MY_PERMISSIONS_REQUEST_CAMERA);
+                
+                
+            } else if (PetHealthSharePrefernce.getSharePrefernceBoolean(activity, "camera") || PetHealthSharePrefernce.getSharePrefernceBoolean(activity, "storage")) {
+                PermissionUtils.alertConfirm(activity, "Need Camera & Storage Permission", "This app needs Camera & Storage permission.", Constants.MY_PERMISSIONS_REQUEST_CAMERA, this);
+            } else {
+                //just request the permission
+                requestPermissions(new String[]{Manifest.permission.CAMERA, Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, Constants.MY_PERMISSIONS_REQUEST_CAMERA);
+            }
+            
+            MySharePrefernce.setSharePrefernceBoolean(activity, "camera", true);
+            MySharePrefernce.setSharePrefernceBoolean(activity, "storage", true);
+            
+            
+        } else {
+            // You work if permission is already granted.
+        }
+        }
+
+
+and Activity or fragment onRequestPermissionsResult() method.
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        switch (requestCode) {
+            
+            case Constants.MY_PERMISSIONS_REQUEST_CAMERA:
+                if (PermissionUtils.validateGrantedPermissions(grantResults)) {
+                    // You work if permission is already granted.
+                } else {
+                    if (!ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.CAMERA) && !ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                        Toast.makeText(activity, "Unable to get Permission", Toast.LENGTH_LONG).show();
+                    }
+                }
+                break;
+        }
+        }
+
+### For Internal and External Storage.
+
+value of `Constants.REQUEST_STORAGE_PERMS = 101;`
+
+on Click for access the internal or external Storage.
+
+        private void requestGalleryPermissions() {
+        if (!PermissionUtils.hasStoragePermission(activity)) {
+            if (ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                
+                requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, Constants.REQUEST_STORAGE_PERMS);
+                
+                
+            } else if (PetHealthSharePrefernce.getSharePrefernceBoolean(activity, "storage")) {
+                PermissionUtils.alertConfirm(activity, "Need Storage Permission", "This app needs storage permission.", Constants.REQUEST_STORAGE_PERMS, this);
+            } else {
+                //just request the permission
+                requestPermissions(new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE}, Constants.REQUEST_STORAGE_PERMS);
+                
+            }
+            
+            MySharePrefernce.setSharePrefernceBoolean(activity, "storage", true);
+            
+        } else {
+            // when permission already granted
+        }
+        }
+
+and Activity or fragment onRequestPermissionsResult() method.
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        switch (requestCode) {
+            
+            case Constants.REQUEST_STORAGE_PERMS:
+                if (Utility.validateGrantedPermissions(grantResults)) {
+                   // when permission already granted
+                } else {
+                    if (!ActivityCompat.shouldShowRequestPermissionRationale(activity, Manifest.permission.WRITE_EXTERNAL_STORAGE)) {
+                        
+                        Toast.makeText(activity, "Unable to get Permission", Toast.LENGTH_LONG).show();
+                    }
+                }
+                
+                break;
+        }
+        }
