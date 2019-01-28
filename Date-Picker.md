@@ -14,6 +14,9 @@ Date picker with full validation about the text......
                 
                 editText.setText(dateFormatter.format(selectedDate.getTime()).toString());
                 editText.setTag(sendDate.format(selectedDate.getTime()).toString());
+                editText.setError(null);
+                editText.setCompoundDrawables(null, null, activity.getResources().getDrawable(android.R.drawable.ic_menu_my_calendar), null);
+                
                 
             }
             
@@ -38,6 +41,19 @@ Set your string to you editText.
                 } catch (Exception e) {
                     editText.setText("");
                 }
+
+Validation for editText
+        
+        public boolean isCheck() {
+        Animation shake = AnimationUtils.loadAnimation(getActivity(), R.anim.shake);
+        boolean flag = true;
+        if (editText.getText().toString().isEmpty()) {
+            editText.startAnimation(shake);
+            flag = false;
+            editText.setError("Please Select Record Date.");
+        }
+        return flag;
+        }
 
 Output 
 Date Picker   
