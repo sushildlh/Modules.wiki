@@ -38,3 +38,10 @@ Set your string to you editText.
                 } catch (Exception e) {
                     editText.setText("");
                 }
+
+Output 
+Date Picker   
+![](https://i.stack.imgur.com/oTBdq.png)
+
+EditText   
+![](https://i.stack.imgur.com/CZDbt.png)
