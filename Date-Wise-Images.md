@@ -1,6 +1,7 @@
 Get the date and time of mobile files
 
         Uri uri =  intent.getData;
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         Cursor cursor = activity.getContentResolver().query(uri, null, null,
                 null, null);
         cursor.moveToFirst();
