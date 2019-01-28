@@ -11,6 +11,7 @@ Get the date and time of mobile files
                 .getColumnIndexOrThrow(MediaStore.Images.Media.DATE_ADDED);
         
         String dateTaken = cursor.getString(column_index_date_taken);
-        
+        String dateAdded = cursor.getString(column_index_date_added);
+
         if (dateTaken != null)
             Log.e("sam", sdf.format(Long.parseLong(dateTaken))+" "+sdf.format(Long.parseLong(dateTaken)));
