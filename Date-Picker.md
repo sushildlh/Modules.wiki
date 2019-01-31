@@ -32,7 +32,7 @@ Date picker with full validation about the text......
 
 Set your string to you editText.
 
-                String string = "11-10-2011";
+                String string = "2011-10-11";
                 editText.setTag(petInfoData.getDob());
                 DateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
                 try {
