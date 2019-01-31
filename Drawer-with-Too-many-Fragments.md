@@ -70,3 +70,7 @@ onBackPressed() method ....
 
 
 Always use `addToBackStack(null)` or `addToBackStack("Your can pass any string here")` in the fragment transaction
+
+For setting Drawer header part.
+
+((TextView) mNavigation.getHeaderView(0).findViewById(R.id.name)).setText("Your text to be shown")
