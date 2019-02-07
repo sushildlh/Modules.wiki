@@ -58,3 +58,18 @@ MyObject.class here ....
         return name;
     }
     }
+
+OnItemSelectedListener for spinner
+
+            mSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                Toast.makeText(parent.getContext(), "Id " +
+                        ((TextView)view).getTag() + " Name : "+  ((TextView)view).getText() , Toast.LENGTH_LONG).show();
+            }
+    
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+        
+            }
+            });
