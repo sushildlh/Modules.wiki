@@ -61,3 +61,29 @@ Gradle dependencies are
     implementation 'com.squareup.retrofit2:converter-gson:2.4.0'
     implementation 'com.squareup.okhttp3:okhttp:3.4.1'
     implementation 'com.squareup.okhttp3:logging-interceptor:3.4.1'
+
+Sample Retrofit for every call.
+
+        final ProgressDialog mProgress = Utility.showProgressDialog(activity);
+        ApiClient.getClient().create(RetrofitApi.class).getSimpleData().enqueue(new Callback<Result>() {
+            @Override
+            public void onResponse(Call<Result> call, Response<Result> response) {
+                mProgress.dismiss();
+                if (response.isSuccessful()) {
+                        if(response.body().getSuccess()){
+                            
+                        }else
+                            Toast.makeText(activity, response.message(), Toast.LENGTH_SHORT).show();
+                } else
+                    Toast.makeText(activity, response.message(), Toast.LENGTH_SHORT).show();
+            }
+            
+            @Override
+            public void onFailure(Call<Result> call, Throwable t) {
+                mProgress.dismiss();
+                if (!Utility.checkconnection(activity))
+                    Utility.showconnectiondialog(activity, MyFragment.this);
+                else
+                    Toast.makeText(activity, "Server doesn't working.", Toast.LENGTH_SHORT).show();
+            }
+        });
