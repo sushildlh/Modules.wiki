@@ -54,6 +54,56 @@ Sign Out from App call these method
             });
      }
 
+Gradle config 
+
+> Project.gradle
+
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+    buildscript {
+    
+    repositories {
+        google()//google login
+        jcenter()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:3.2.1'
+        classpath 'com.google.gms:google-services:4.0.1'//google login
+        
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+    }
+
+    allprojects {
+    repositories {
+        google()//google login
+        jcenter()
+    }
+    }
+
+    task clean(type: Delete) {
+    delete rootProject.buildDir
+    }
+
+> Module gradle
+
+
+    implementation 'com.google.android.gms:play-services-auth:16.0.1'
+
+menifest.xml 
+
+
+//Permisiion
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.USE_CREDENTIALS" />
+
+
+
+
 Google Developer [Link](https://developers.google.com/identity/sign-in/android/v1/start-integrating)
 
 ### Note: Please Config your manifest and gradle before using this code.
