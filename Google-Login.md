@@ -42,4 +42,16 @@ All process of getting user Data.
         }
        }
 
+Sign Out from App call these method
+
+    private void signOut() {
+    mGoogleSignInClient.signOut()
+            .addOnCompleteListener(this, new OnCompleteListener<Void>() {
+                @Override
+                public void onComplete(@NonNull Task<Void> task) {
+                    // ...
+                }
+            });
+     }
+
 ### Note: Please Config your manifest and gradle before using this code.
