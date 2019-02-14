@@ -54,4 +54,6 @@ Sign Out from App call these method
             });
      }
 
+Google Developer [Link](https://developers.google.com/identity/sign-in/android/v1/start-integrating)
+
 ### Note: Please Config your manifest and gradle before using this code.
