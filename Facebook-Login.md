@@ -104,8 +104,8 @@ your_app | Gradle Scripts | build.gradle
 
 > string.xml
 
-           <string name="facebook_app_id">2229060580447282</string>
-           <string name="fb_login_protocol_scheme">fb2229060580447282</string>
+           <string name="facebook_app_id">XXXXXXXXXXXXX</string>
+           <string name="fb_login_protocol_scheme">fb22XXXXXX60580447282</string>
 
 > menifest.xml
 
