@@ -22,5 +22,5 @@ Welcome to the Modules wiki!
 
 * [ScrollView with Recycle View](https://github.com/sushildlh/Modules/wiki/ScrollView-with-Recycle-View)
 
-    startActivity(new Intent(this, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        startActivity(new Intent(this, MyActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));// for clear all last backgrounds activity.
     
