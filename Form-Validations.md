@@ -38,3 +38,18 @@
         
         return flag;
         }
+
+shake.xml
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="500"
+    android:fromXDelta="0"
+    android:interpolator="@anim/cycle"
+    android:toXDelta="10" />
+
+cycle.xml
+
+    <?xml version="1.0" encoding="utf-8"?>
+    <cycleInterpolator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:cycles="6" />
