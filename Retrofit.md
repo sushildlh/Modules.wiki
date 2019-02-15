@@ -1,7 +1,7 @@
 use same method with every interface method Client ...
 
     public class ApiClient {
-    public static final String Base_URL = " http://togglebits.in/pet-health/";
+    public static final String Base_URL = " http://XXXXXXXXX/XXXXXXX/";
     
     public static RetrofitApi getClient() {
         HttpLoggingInterceptor interceptor = new HttpLoggingInterceptor();
