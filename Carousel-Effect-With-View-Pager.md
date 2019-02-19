@@ -104,7 +104,7 @@ Here is MyViewAdapter.class
     }
     }
 
-and here is CarouselEffectTransformer.class
+and here is CarouselEffectTransformer.class // this class for the back pager which is below the main pager.
 
     class CarouselEffectTransformer  implements ViewPager.PageTransformer {
     
@@ -123,7 +123,7 @@ and here is CarouselEffectTransformer.class
         int leftInScreen = view.getLeft() - viewPager.getScrollX();
         int centerXInViewPager = leftInScreen + view.getMeasuredWidth() / 2;
         int offsetX = centerXInViewPager - viewPager.getMeasuredWidth() / 2;
-        float offsetRate = (float) offsetX * 0.38f / viewPager.getMeasuredWidth();
+        float offsetRate = (float) offsetX * 0.38f / viewPager.getMeasuredWidth(); // change 0.38 accordingly to your requirment
         float scaleFactor = 1 - Math.abs(offsetRate);
         
         if (scaleFactor > 0) {
@@ -141,7 +141,7 @@ and here is CarouselEffectTransformer.class
      */
     private int dp2px(Context context, float dipValue) {
         float m = context.getResources().getDisplayMetrics().density;
-        return (int) (dipValue * m + 0.5f);
+        return (int) (dipValue * m + 0.5f);// gap between item
     }
     
     }
