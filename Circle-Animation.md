@@ -1,4 +1,6 @@
-Rotation Object programmatically.
+__How to make a smooth image rotation in Android?__
+
+[Link](https://stackoverflow.com/questions/1634252/how-to-make-a-smooth-image-rotation-in-android)
 
 // clockwise rotation :  
 
