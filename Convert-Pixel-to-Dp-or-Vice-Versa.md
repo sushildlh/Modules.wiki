@@ -14,3 +14,45 @@
 
 
 Here is related [Link](https://stackoverflow.com/questions/8295986/how-to-calculate-dp-from-pixels-in-android-programmatically)
+
+**DP to PX:**   
+
+<!-- begin snippet: js hide: false console: true babel: false -->
+
+<!-- language: lang-java -->
+
+    public static int dpToPx(float dp, Context context) {
+    	return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
+    }
+
+<!-- end snippet -->
+
+**SP to PX:**
+
+    
+
+<!-- begin snippet: js hide: false console: true babel: false -->
+
+<!-- language: lang-java -->
+
+    public static int spToPx(float sp, Context context) {
+    	return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, sp, context.getResources().getDisplayMetrics());
+    }
+
+<!-- end snippet -->
+
+**DP to SP:**
+
+    
+
+<!-- begin snippet: js hide: false console: true babel: false -->
+
+<!-- language: lang-java -->
+
+    public static int dpToSp(float dp, Context context) {
+    	return (int) (dpToPx(dp, context) / context.getResources().getDisplayMetrics().scaledDensity);
+    }
+
+<!-- end snippet -->
+
+Here is [link](https://stackoverflow.com/questions/29664993/how-to-convert-dp-px-sp-among-each-other-especially-dp-and-sp)of above Example.
