@@ -11,3 +11,6 @@
 >     {
 >         return (int) (px / Resources.getSystem().getDisplayMetrics().density);
 >     }
+
+
+Here is related [Link](https://stackoverflow.com/questions/8295986/how-to-calculate-dp-from-pixels-in-android-programmatically)
