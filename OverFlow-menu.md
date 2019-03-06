@@ -1,4 +1,4 @@
-  @SuppressLint("RestrictedApi")
+    @SuppressLint("RestrictedApi")
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         menu.clear();
