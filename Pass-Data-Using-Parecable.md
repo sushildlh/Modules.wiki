@@ -126,6 +126,7 @@ Use this for Custom Object
     }
     }
 
+### Note:- All its Methods and Variable must be Used Parecable
 
 Use this for `List<List<String>>`
 
