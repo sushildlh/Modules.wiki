@@ -87,3 +87,76 @@ Sample Retrofit for every call.
                     Toast.makeText(activity, "Server doesn't working.", Toast.LENGTH_SHORT).show();
             }
         });
+
+
+**If you want to get whole response in JSON format, try this:**
+
+I have tried a new way to get whole response from server in JSON format without creating any model class. **I am not using any model class to get data from server** because I don't know what response I will get or it may change according to requirements.
+
+**this is JSON response:**
+
+    {"contacts": [
+	    {
+		    "id": "c200",
+		    "name": "sunil",
+		    "email": "email@gmail.com",
+		    "address": "xx-xx-xxxx,x - street, x - country",
+		    "gender" : "male",
+		    "phone": {
+			    "mobile": "+91 0000000000",
+			    "home": "00 000000",
+			    "office": "00 000000"
+		    }
+	    },
+	    {
+		    "id": "c201",
+		    "name": "Johnny Depp",
+		    "email": "johnny_depp@gmail.com",
+		    "address": "xx-xx-xxxx,x - street, x - country",
+		    "gender" : "male",
+		    "phone": {
+			    "mobile": "+91 0000000000",
+			    "home": "00 000000",
+			    "office": "00 000000"
+		    }
+	    },
+	    .
+	    .
+	    .
+    ]}
+
+ 1. In your API interface change the parameter
+
+        public interface ApiInterface {
+        @POST("/index.php/User/login")//your api link 
+        @FormUrlEncoded
+        Call<Object> getmovies(@Field("user_email_address") String title,
+                        @Field("user_password") String body);
+        }
+
+ 2. in your main activity where you are calling this
+
+        ApiInterface apiService =
+                ApiClient.getClient().create(ApiInterface.class);
+
+        Call call = apiService.getmovies("a@gmail.com","123456");
+        call.enqueue(new Callback() {
+            @Override
+            public void onResponse(Call call, Response response) {
+                Log.e("TAG", "response 33: "+new Gson().toJson(response.body()) );
+            }
+
+            @Override
+            public void onFailure(Call call, Throwable t) {
+                Log.e("TAG", "onFailure: "+t.toString() );
+                // Log error here since request failed
+            }
+        });
+
+ 3. after that you can normally get parameter using JSON object and JSON array
+
+Output
+[![enter image description here][1]][1]
+
+
+  [1]: https://i.stack.imgur.com/Dd17S.png
