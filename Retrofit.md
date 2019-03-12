@@ -155,6 +155,67 @@ I have tried a new way to get whole response from server in JSON format without 
 
  3. after that you can normally get parameter using JSON object and JSON array
 
+Example
+
+     getNotification.enqueue(new Callback<Object>() {
+                @Override
+                public void onResponse(Call<Object> call, Response<Object> response) {
+                    if (response.isSuccessful()) {
+                        String data = new Gson().toJson(response.body());
+                        try {
+                            useData(data);
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    } else {
+                        Toast.makeText(activity, response.message(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+                
+                @Override
+                public void onFailure(Call<Object> call, Throwable t) {
+                    Log.d("sushildlh", "error " + t.getMessage());
+                }
+            });
+
+
+     private void useData(String data) throws JSONException {
+            JSONObject jsonObject = new JSONObject(data);
+            if (jsonObject.has("success")) {
+                if (jsonObject.getBoolean("success")) {
+                    JSONArray array = jsonObject.getJSONArray("notification");
+                    isRead = new ArrayList<>();
+                    messages = new ArrayList<>();
+                    for (int i = 0; i < array.length(); i++) {
+                        JSONObject json = array.getJSONObject(i);
+                        isRead.add(json.getString("readAt"));
+                        String msgData = json.getString("data");
+                        JSONObject userData = new JSONObject(msgData);
+                        if (userData.has("friend_request")) {
+                            JSONObject user = userData.getJSONObject("friend_request");
+                            String msg;
+                            if(user.getString("status").equals("send_request"))
+                                msg = "send friend request.";
+                            else
+                                msg = "accepted friend request.";
+                            messages.add(user.getString("pet_name")+" "+msg);
+                        }else if(userData.has("vaccination")) {
+                            JSONObject vacc = userData.getJSONObject("vaccination");
+                            messages.add(vacc.getString("vaccination_name")+" for "+vacc.getString("pet_name"));
+                        }
+        
+                        mList.setAdapter(new RemindersAndUpdateAdapter(messages));
+                        
+                    }
+                } else {
+                    Toast.makeText(activity, jsonObject.getString("message"), Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                Toast.makeText(activity, "Json Exception", Toast.LENGTH_SHORT).show();
+            }
+            
+        }
+
 Output
 [![enter image description here][1]][1]
 
