@@ -220,4 +220,12 @@ Output
 [![enter image description here][1]][1]
 
 
+Convert String to Object...
+
+        String data = getArguments().getString("bill");
+
+        Gson gson = new GsonBuilder().setPrettyPrinting().create();
+        Bills bills = gson.fromJson(data, Bills.class);
+
+
   [1]: https://i.stack.imgur.com/Dd17S.png
