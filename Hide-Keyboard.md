@@ -49,3 +49,19 @@ If you use more than 1 activity define common id to parent layout like
 Then extend a class from `Activity` and define `setupUI(findViewById(R.id.main_parent))` Within its `OnResume()` and extend this class instead of ``Activity` in your program`
 
 From this [Link](https://stackoverflow.com/a/11656129).
+
+
+# Hide keyboard on Back press.
+
+**create class called Util and put this code**
+
+    public static void hideSoftKeyboard(Activity activity) {
+		final InputMethodManager inputMethodManager = (InputMethodManager) activity.getSystemService(Activity.INPUT_METHOD_SERVICE);
+		if (inputMethodManager.isActive()) {
+			if (activity.getCurrentFocus() != null) {
+				inputMethodManager.hideSoftInputFromWindow(activity.getCurrentFocus().getWindowToken(), 0);
+			}
+		}
+	}
+
+**and call on the onBackPressed() of Activity**
