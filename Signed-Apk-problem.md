@@ -45,9 +45,9 @@ Moreover, make sure you do add proper proguard configuration for Gson library to
     
     ##---------------End: proguard configuration for Gson ----------
 
-For more info read [this][1].
+For more info read [this][2].
 
 
-  [1]: http://code.google.com/p/google-gson/source/browse/trunk/examples/android-proguard-example/proguard.cfg
+  [2]: http://code.google.com/p/google-gson/source/browse/trunk/examples/android-proguard-example/proguard.cfg
 
   [1]: https://i.stack.imgur.com/qUdV2.png
