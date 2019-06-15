@@ -96,6 +96,8 @@ and the last XML from Activity two.
 
 Here are Some Examples Link:- 
 
+[My Answer Using activity][6]
+
 [Shared Element Activity Transition][1]
 
 [Start an activity using an animation][2]
@@ -106,7 +108,7 @@ Here are Some Examples Link:-
 
 [Shared Element Transitions - Part 1: Activities][5]
 
-
+[6]: https://stackoverflow.com/a/56612899/5305430
   [1]: https://guides.codepath.com/android/shared-element-activity-transition
   [2]: https://developer.android.com/training/transitions/start-activity
   [3]: https://android.jlelse.eu/easy-android-shared-element-transition-ac36952a4a4
